@@ -739,6 +739,11 @@
       card.querySelectorAll('.res-panel.open').forEach(cerrar);
       card.querySelectorAll('.res-link.active').forEach(b => b.classList.remove('active'));
       if (!isOpen) {
+        try {
+          const curso = card.querySelector('h3').textContent.trim();
+          if (window.goatcounter && window.goatcounter.count)
+            window.goatcounter.count({ path: 'muestra: ' + curso + ' · ' + btn.textContent.trim(), title: curso, event: true });
+        } catch (e) {}
         const f = panel.querySelector('iframe[data-src]');
         const v = panel.querySelector('video source');
         const url = f ? f.dataset.src : (v ? v.getAttribute('src') : null);
@@ -766,5 +771,6 @@
   });
 </script>
 
+<script data-goatcounter="https://paulasepulveda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
